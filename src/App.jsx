@@ -2,21 +2,22 @@ import React from 'react';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar, AreaChart, Area, ComposedChart, PieChart, Pie, Cell, ReferenceLine } from 'recharts';
 
 // ============================================================
-// THE BENEFIQUE FINANCIAL TIMES - CFO EDITION
-// Enhanced with visualizations and educational content
+// THE BENEFIQUE FINANCIAL TIMES - DEMO VERSION
+// Sanitized client data for website demonstration
+// © 2026 Benefique Capital LLC - All Rights Reserved
 // ============================================================
 
 export default function App() {
 
   // ============================================================
-  // CONFIG
+  // CONFIG - DEMO DATA (NOT REAL CLIENT)
   // ============================================================
 
   const CONFIG = {
-    clientName: 'Titan Group',
-    clientSlug: 'titan',
-    industry: 'Marine & Industrial Services',
-    location: 'Hollywood, Florida',
+    clientName: 'Acme Healthcare Group',
+    clientSlug: 'demo',
+    industry: 'Healthcare Services',
+    location: 'South Florida',
     reportDate: 'January 24, 2026',
     editionNumber: 1,
     periodStart: 'February 2025',
@@ -24,103 +25,104 @@ export default function App() {
     currentDay: 24,
     daysInMonth: 31,
     isMultiEntity: true,
-    entities: ['Distribution', 'Services'],
+    entities: ['Diagnostics', 'Therapy'],
     hasConsolidated: true,
     primaryColor: '#1e3a5f',
     secondaryColor: '#166534',
-    dataSource: 'QuickBooks via g-accon',
-    lastSync: '2026-01-24 06:22:13',
+    dataSource: 'Demo Data',
+    lastSync: '2026-01-24 06:00:00',
+    isDemo: true,
   };
 
   const monthProgress = Math.round((CONFIG.currentDay / CONFIG.daysInMonth) * 100);
 
   // ============================================================
-  // DATA - January 24, 2026
+  // DATA - DEMO (FICTIONAL NUMBERS)
   // ============================================================
 
   const summaryMetrics = {
     overallStatus: 'GREEN',
-    statusReason: 'Strong January Performance',
-    cashRunway: 50,
-    ttmNetIncome: 440520,
-    ruleOf40Score: 40,
+    statusReason: 'Strong Performance',
+    cashRunway: 45,
+    ttmNetIncome: 520000,
+    ruleOf40Score: 42,
   };
 
   const cashData = {
-    current: 193031,
-    prior: 139918,
-    change: 53113,
-    changePct: 38,
-    daysOnHand: 50,
+    current: 285000,
+    prior: 225000,
+    change: 60000,
+    changePct: 27,
+    daysOnHand: 45,
     trend: [
-      { week: 'Dec 27', cash: 166675 },
-      { week: 'Jan 3', cash: 119415 },
-      { week: 'Jan 10', cash: 188960 },
-      { week: 'Jan 17', cash: 179300 },
-      { week: 'Jan 24', cash: 193031 },
+      { week: 'Dec 27', cash: 210000 },
+      { week: 'Jan 3', cash: 195000 },
+      { week: 'Jan 10', cash: 265000 },
+      { week: 'Jan 17', cash: 270000 },
+      { week: 'Jan 24', cash: 285000 },
     ],
   };
 
   const entityData = [
     {
-      name: 'Distribution',
-      status: 'YELLOW',
-      statusNote: 'Revenue down 35% MoM',
-      cash: 75742,
-      revenue: 168320,
-      revenueProjected: 217510,
-      revenuePrior: 253638,
-      ebitda: 23273,
-      ebitdaPct: 14,
-      grossMarginPct: 38,
-      dscr: 2.44,
-      ttmRevenue: 3112257,
-      ttmNetIncome: 328253,
+      name: 'Diagnostics',
+      status: 'GREEN',
+      statusNote: 'Steady growth',
+      cash: 165000,
+      revenue: 245000,
+      revenueProjected: 315000,
+      revenuePrior: 290000,
+      ebitda: 52000,
+      ebitdaPct: 21,
+      grossMarginPct: 42,
+      dscr: 2.15,
+      ttmRevenue: 3650000,
+      ttmNetIncome: 385000,
     },
     {
-      name: 'Services',
+      name: 'Therapy',
       status: 'GREEN',
-      statusNote: 'Revenue up 16% MoM',
-      cash: 117289,
-      revenue: 311386,
-      revenueProjected: 402466,
-      revenuePrior: 269217,
-      ebitda: 133820,
-      ebitdaPct: 43,
-      grossMarginPct: 69,
-      dscr: 1.42,
-      ttmRevenue: 3221203,
-      ttmNetIncome: 112267,
+      statusNote: 'Strong margins',
+      cash: 120000,
+      revenue: 185000,
+      revenueProjected: 240000,
+      revenuePrior: 195000,
+      ebitda: 78000,
+      ebitdaPct: 42,
+      grossMarginPct: 65,
+      dscr: 1.85,
+      ttmRevenue: 2450000,
+      ttmNetIncome: 135000,
     },
   ];
 
   const consolidated = {
-    cash: 193031,
-    revenue: 479706,
-    revenueProjected: 619976,
-    ebitda: 157093,
-    ebitdaPct: 33,
-    ttmRevenue: 6333460,
-    ttmEbitda: 533941,
-    ttmEbitdaPct: 8,
-    ttmNetIncome: 440520,
-    dscr: 1.93,
+    cash: 285000,
+    revenue: 430000,
+    revenueProjected: 555000,
+    ebitda: 130000,
+    ebitdaPct: 30,
+    ttmRevenue: 6100000,
+    ttmEbitda: 610000,
+    ttmEbitdaPct: 10,
+    ttmNetIncome: 520000,
+    dscr: 2.0,
     annualizedGrowth: 32,
   };
 
   const revenueTrend = [
-    { month: 'Aug', distribution: 195767, services: 280093, total: 475860 },
-    { month: 'Sep', distribution: 188074, services: 158400, total: 346474 },
-    { month: 'Oct', distribution: 494486, services: 294372, total: 788858 },
-    { month: 'Nov', distribution: 308689, services: 281942, total: 590631 },
-    { month: 'Dec', distribution: 253638, services: 269217, total: 522855 },
-    { month: 'Jan*', distribution: 217510, services: 402466, total: 619976 },
+    { month: 'Aug', diagnostics: 280000, therapy: 195000, total: 475000 },
+    { month: 'Sep', diagnostics: 265000, therapy: 180000, total: 445000 },
+    { month: 'Oct', diagnostics: 310000, therapy: 225000, total: 535000 },
+    { month: 'Nov', diagnostics: 295000, therapy: 210000, total: 505000 },
+    { month: 'Dec', diagnostics: 290000, therapy: 195000, total: 485000 },
+    { month: 'Jan*', diagnostics: 315000, therapy: 240000, total: 555000 },
   ];
 
   const actionItems = [
-    { priority: 1, item: 'Verify Services payroll spike (+181%)', context: 'Unusually high - may be catch-up or bonus', urgency: 'HIGH' },
-    { priority: 2, item: 'Check Distribution revenue timing', context: 'Down 35% MoM - likely timing, not trend', urgency: 'MEDIUM' },
-    { priority: 3, item: 'Schedule intercompany settlement', context: 'Services owes Distribution ~$35K', urgency: 'LOW' },
+    { priority: 1, item: 'Review Q1 staffing plan', context: 'Increased patient volume expected', urgency: 'HIGH' },
+    { priority: 2, item: 'Evaluate equipment lease renewal', context: 'Current term expires in 60 days', urgency: 'MEDIUM' },
+    { priority: 3, item: 'Schedule quarterly tax planning', context: 'Optimize for estimated payments', urgency: 'LOW' },
   ];
 
   // ============================================================
@@ -157,12 +159,11 @@ export default function App() {
   // UI COMPONENTS
   // ============================================================
 
-  // Gauge Chart Component for visual metric display
   const GaugeChart = ({ value, max, label, status, size = 120 }) => {
     const percentage = Math.min((value / max) * 100, 100);
     const strokeWidth = 12;
     const radius = (size - strokeWidth) / 2;
-    const circumference = radius * Math.PI; // Half circle
+    const circumference = radius * Math.PI;
     const strokeDashoffset = circumference - (percentage / 100) * circumference;
 
     const colors = {
@@ -174,7 +175,6 @@ export default function App() {
     return (
       <div className="flex flex-col items-center">
         <svg width={size} height={size / 2 + 20} className="overflow-visible">
-          {/* Background arc */}
           <path
             d={`M ${strokeWidth / 2} ${size / 2} A ${radius} ${radius} 0 0 1 ${size - strokeWidth / 2} ${size / 2}`}
             fill="none"
@@ -182,7 +182,6 @@ export default function App() {
             strokeWidth={strokeWidth}
             strokeLinecap="round"
           />
-          {/* Value arc */}
           <path
             d={`M ${strokeWidth / 2} ${size / 2} A ${radius} ${radius} 0 0 1 ${size - strokeWidth / 2} ${size / 2}`}
             fill="none"
@@ -193,7 +192,6 @@ export default function App() {
             strokeDashoffset={strokeDashoffset}
             style={{ transition: 'stroke-dashoffset 0.5s ease' }}
           />
-          {/* Value text */}
           <text x={size / 2} y={size / 2 - 5} textAnchor="middle" className="text-2xl font-bold fill-stone-800">
             {typeof value === 'number' ? value.toFixed(value < 10 ? 1 : 0) : value}
           </text>
@@ -205,7 +203,6 @@ export default function App() {
     );
   };
 
-  // Progress Ring for simple percentage display
   const ProgressRing = ({ value, max = 100, size = 80, label, sublabel }) => {
     const percentage = Math.min((value / max) * 100, 100);
     const strokeWidth = 8;
@@ -217,26 +214,8 @@ export default function App() {
       <div className="flex flex-col items-center">
         <div className="relative" style={{ width: size, height: size }}>
           <svg width={size} height={size} className="-rotate-90 absolute inset-0">
-            <circle
-              cx={size / 2}
-              cy={size / 2}
-              r={radius}
-              fill="none"
-              stroke="#e5e7eb"
-              strokeWidth={strokeWidth}
-            />
-            <circle
-              cx={size / 2}
-              cy={size / 2}
-              r={radius}
-              fill="none"
-              stroke="#10b981"
-              strokeWidth={strokeWidth}
-              strokeLinecap="round"
-              strokeDasharray={circumference}
-              strokeDashoffset={strokeDashoffset}
-              style={{ transition: 'stroke-dashoffset 0.5s ease' }}
-            />
+            <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#e5e7eb" strokeWidth={strokeWidth} />
+            <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#10b981" strokeWidth={strokeWidth} strokeLinecap="round" strokeDasharray={circumference} strokeDashoffset={strokeDashoffset} style={{ transition: 'stroke-dashoffset 0.5s ease' }} />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             <span className="text-xl font-bold text-stone-800">{value}</span>
@@ -248,7 +227,6 @@ export default function App() {
     );
   };
 
-  // Explainer Box - Educational content for owners
   const ExplainerBox = ({ title, children, icon }) => (
     <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-4 mt-4">
       <div className="flex items-start gap-3">
@@ -261,7 +239,6 @@ export default function App() {
     </div>
   );
 
-  // Metric Card with visual indicator
   const MetricCard = ({ title, value, subtext, status, trend, explainer }) => (
     <div className={`rounded-xl p-5 border-2 ${getStatusBg(status)} relative overflow-hidden`}>
       <div className="relative z-10">
@@ -269,21 +246,15 @@ export default function App() {
         <p className="text-3xl font-bold text-stone-800">{value}</p>
         {subtext && <p className="text-sm text-stone-600 mt-1">{subtext}</p>}
         {trend !== undefined && (
-          <div className={`inline-flex items-center gap-1 mt-2 px-2 py-1 rounded-full text-xs font-medium ${
-            trend >= 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'
-          }`}>
+          <div className={`inline-flex items-center gap-1 mt-2 px-2 py-1 rounded-full text-xs font-medium ${trend >= 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
             {trend >= 0 ? '↑' : '↓'} {Math.abs(trend)}%
           </div>
         )}
       </div>
-      {/* Status indicator bar */}
-      <div className={`absolute bottom-0 left-0 right-0 h-1 ${
-        status === 'GREEN' ? 'bg-emerald-400' : status === 'YELLOW' ? 'bg-amber-400' : 'bg-red-400'
-      }`}></div>
+      <div className={`absolute bottom-0 left-0 right-0 h-1 ${status === 'GREEN' ? 'bg-emerald-400' : status === 'YELLOW' ? 'bg-amber-400' : 'bg-red-400'}`}></div>
     </div>
   );
 
-  // Section with icon and title
   const Section = ({ icon, title, subtitle, children }) => (
     <div className="mb-10">
       <div className="flex items-center gap-3 mb-4 pb-3 border-b-2 border-stone-200">
@@ -297,19 +268,25 @@ export default function App() {
     </div>
   );
 
-  // Status Badge
   const StatusBadge = ({ status, size = 'normal' }) => {
     const sizeClasses = size === 'large' ? 'text-lg px-4 py-2' : 'text-sm px-3 py-1';
     return (
-      <span className={`inline-flex items-center gap-2 rounded-full font-semibold ${sizeClasses} ${
-        status === 'GREEN' ? 'bg-emerald-100 text-emerald-700' :
-        status === 'YELLOW' ? 'bg-amber-100 text-amber-700' :
-        'bg-red-100 text-red-700'
-      }`}>
+      <span className={`inline-flex items-center gap-2 rounded-full font-semibold ${sizeClasses} ${status === 'GREEN' ? 'bg-emerald-100 text-emerald-700' : status === 'YELLOW' ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-700'}`}>
         {status === 'GREEN' ? '✓' : status === 'YELLOW' ? '!' : '✕'} {status}
       </span>
     );
   };
+
+  // ============================================================
+  // DEMO WATERMARK COMPONENT
+  // ============================================================
+
+  const DemoWatermark = () => (
+    <div className="fixed bottom-4 right-4 z-50 bg-gradient-to-r from-amber-500 to-orange-500 text-white px-4 py-2 rounded-lg shadow-lg text-sm font-semibold flex items-center gap-2">
+      <span className="animate-pulse">●</span>
+      DEMO MODE — Sample Data Only
+    </div>
+  );
 
   // ============================================================
   // MAIN RENDER
@@ -317,17 +294,22 @@ export default function App() {
 
   return (
     <div className="bg-gradient-to-b from-stone-100 to-stone-200 min-h-screen">
+      {/* Demo Watermark */}
+      <DemoWatermark />
+      
       <div className="max-w-5xl mx-auto">
 
-        {/* ============================================================ */}
         {/* HEADER */}
-        {/* ============================================================ */}
-
-        <header className="bg-gradient-to-r from-slate-800 to-slate-900 text-white px-6 py-8 rounded-b-3xl shadow-xl">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <header className="bg-gradient-to-r from-slate-800 to-slate-900 text-white px-6 py-8 rounded-b-3xl shadow-xl relative overflow-hidden">
+          {/* Demo Banner */}
+          <div className="absolute top-0 left-0 right-0 bg-amber-500 text-center py-1 text-xs font-bold text-amber-900">
+            📊 DEMO — This is sample data for demonstration purposes only
+          </div>
+          
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-4">
             <div>
               <p className="text-slate-400 text-sm uppercase tracking-wider mb-1">Benefique Fractional CFO</p>
-              <h1 className="text-3xl md:text-4xl font-bold">The Financial Times</h1>
+              <h1 className="text-3xl md:text-4xl font-bold">The Financial Times™</h1>
               <p className="text-xl text-slate-300 mt-1">{CONFIG.clientName} Edition</p>
             </div>
             <div className="text-right">
@@ -336,17 +318,13 @@ export default function App() {
             </div>
           </div>
 
-          {/* Month Progress */}
           <div className="mt-6 bg-slate-700/50 rounded-xl p-4">
             <div className="flex justify-between text-sm mb-2">
               <span>January Progress</span>
               <span className="font-bold">{monthProgress}% complete</span>
             </div>
             <div className="h-3 bg-slate-600 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-gradient-to-r from-amber-400 to-amber-500 rounded-full transition-all"
-                style={{ width: `${monthProgress}%` }}
-              ></div>
+              <div className="h-full bg-gradient-to-r from-amber-400 to-amber-500 rounded-full transition-all" style={{ width: `${monthProgress}%` }}></div>
             </div>
             <p className="text-xs text-slate-400 mt-2">Day {CONFIG.currentDay} of {CONFIG.daysInMonth} • Numbers are projected to end of month</p>
           </div>
@@ -354,12 +332,8 @@ export default function App() {
 
         <main className="px-4 md:px-6 py-8">
 
-          {/* ============================================================ */}
-          {/* OVERALL STATUS - THE BIG PICTURE */}
-          {/* ============================================================ */}
-
+          {/* OVERALL STATUS */}
           <Section icon="🎯" title="The Big Picture" subtitle="Your business health at a glance">
-
             <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
               <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                 <div className="text-center md:text-left">
@@ -367,61 +341,24 @@ export default function App() {
                   <StatusBadge status={summaryMetrics.overallStatus} size="large" />
                   <p className="text-stone-600 mt-2">{summaryMetrics.statusReason}</p>
                 </div>
-
                 <div className="flex gap-8">
-                  <ProgressRing
-                    value={summaryMetrics.cashRunway}
-                    max={90}
-                    size={90}
-                    sublabel="days"
-                    label="Cash Runway"
-                  />
-                  <ProgressRing
-                    value={summaryMetrics.ruleOf40Score}
-                    max={60}
-                    size={90}
-                    sublabel="score"
-                    label="Rule of 40"
-                  />
+                  <ProgressRing value={summaryMetrics.cashRunway} max={90} size={90} sublabel="days" label="Cash Runway" />
+                  <ProgressRing value={summaryMetrics.ruleOf40Score} max={60} size={90} sublabel="score" label="Rule of 40" />
                 </div>
               </div>
             </div>
-
             <ExplainerBox title="What does GREEN status mean?" icon="✅">
-              Your business is healthy! You have enough cash to operate for {summaryMetrics.cashRunway} days without new revenue,
-              you're profitable, and you can comfortably pay all your debts. Keep doing what you're doing.
+              Your business is healthy! You have enough cash to operate for {summaryMetrics.cashRunway} days without new revenue, you're profitable, and you can comfortably pay all your debts. Keep doing what you're doing.
             </ExplainerBox>
           </Section>
 
-          {/* ============================================================ */}
           {/* CASH HEALTH */}
-          {/* ============================================================ */}
-
           <Section icon="💰" title="Cash Health" subtitle="The lifeblood of your business">
-
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-              <MetricCard
-                title="Cash on Hand"
-                value={formatCurrency(cashData.current)}
-                subtext="Combined both entities"
-                status="GREEN"
-                trend={cashData.changePct}
-              />
-              <MetricCard
-                title="Cash Runway"
-                value={`${cashData.daysOnHand} days`}
-                subtext="How long you can operate"
-                status={cashData.daysOnHand >= 45 ? 'GREEN' : cashData.daysOnHand >= 30 ? 'YELLOW' : 'RED'}
-              />
-              <MetricCard
-                title="Monthly Profit"
-                value={formatCurrency(summaryMetrics.ttmNetIncome / 12)}
-                subtext="Average per month (TTM)"
-                status="GREEN"
-              />
+              <MetricCard title="Cash on Hand" value={formatCurrency(cashData.current)} subtext="Combined both entities" status="GREEN" trend={cashData.changePct} />
+              <MetricCard title="Cash Runway" value={`${cashData.daysOnHand} days`} subtext="How long you can operate" status={cashData.daysOnHand >= 45 ? 'GREEN' : cashData.daysOnHand >= 30 ? 'YELLOW' : 'RED'} />
+              <MetricCard title="Monthly Profit" value={formatCurrency(summaryMetrics.ttmNetIncome / 12)} subtext="Average per month (TTM)" status="GREEN" />
             </div>
-
-            {/* Cash Trend Chart */}
             <div className="bg-white rounded-2xl shadow-lg p-6">
               <h3 className="font-bold text-stone-800 mb-4">5-Week Cash Trend</h3>
               <ResponsiveContainer width="100%" height={200}>
@@ -434,10 +371,7 @@ export default function App() {
                   </defs>
                   <XAxis dataKey="week" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
                   <YAxis tick={{ fontSize: 11 }} tickFormatter={v => `$${(v/1000).toFixed(0)}K`} axisLine={false} tickLine={false} />
-                  <Tooltip
-                    formatter={(v) => formatCurrency(v)}
-                    contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
-                  />
+                  <Tooltip formatter={(v) => formatCurrency(v)} contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }} />
                   <Area type="monotone" dataKey="cash" stroke="#10b981" fill="url(#cashGradient)" strokeWidth={3} />
                 </AreaChart>
               </ResponsiveContainer>
@@ -446,105 +380,50 @@ export default function App() {
                 <span className="text-stone-500">since December 27</span>
               </div>
             </div>
-
             <ExplainerBox title="Why Cash Runway Matters" icon="⏱️">
-              Cash runway tells you how many days you could keep operating if all revenue stopped today.
-              <strong> 50 days is healthy</strong> — it gives you time to react to surprises. We recommend keeping
-              at least 30 days on hand. Below 14 days is a red alert.
+              Cash runway tells you how many days you could keep operating if all revenue stopped today. <strong>{summaryMetrics.cashRunway} days is healthy</strong> — it gives you time to react to surprises. We recommend keeping at least 30 days on hand. Below 14 days is a red alert.
             </ExplainerBox>
           </Section>
 
-          {/* ============================================================ */}
           {/* REVENUE & PROFITABILITY */}
-          {/* ============================================================ */}
-
           <Section icon="📈" title="Revenue & Profitability" subtitle="Are you making money?">
-
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-              <MetricCard
-                title="TTM Revenue"
-                value={formatCurrency(consolidated.ttmRevenue)}
-                subtext="Last 12 months"
-                status="GREEN"
-              />
-              <MetricCard
-                title="TTM Profit"
-                value={formatCurrency(consolidated.ttmNetIncome)}
-                subtext="Net income"
-                status="GREEN"
-              />
-              <MetricCard
-                title="This Month"
-                value={formatCurrency(consolidated.revenueProjected)}
-                subtext="Projected revenue"
-                status="GREEN"
-              />
-              <MetricCard
-                title="EBITDA Margin"
-                value={`${consolidated.ebitdaPct}%`}
-                subtext="This month"
-                status="GREEN"
-              />
+              <MetricCard title="TTM Revenue" value={formatCurrency(consolidated.ttmRevenue)} subtext="Last 12 months" status="GREEN" />
+              <MetricCard title="TTM Profit" value={formatCurrency(consolidated.ttmNetIncome)} subtext="Net income" status="GREEN" />
+              <MetricCard title="This Month" value={formatCurrency(consolidated.revenueProjected)} subtext="Projected revenue" status="GREEN" />
+              <MetricCard title="EBITDA Margin" value={`${consolidated.ebitdaPct}%`} subtext="This month" status="GREEN" />
             </div>
-
-            {/* Revenue Chart */}
             <div className="bg-white rounded-2xl shadow-lg p-6">
               <h3 className="font-bold text-stone-800 mb-4">6-Month Revenue by Business Unit</h3>
               <ResponsiveContainer width="100%" height={220}>
                 <BarChart data={revenueTrend} barGap={0}>
                   <XAxis dataKey="month" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
                   <YAxis tick={{ fontSize: 11 }} tickFormatter={v => `$${(v/1000).toFixed(0)}K`} axisLine={false} tickLine={false} />
-                  <Tooltip
-                    formatter={(v) => formatCurrency(v)}
-                    contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
-                  />
-                  <Bar dataKey="distribution" stackId="a" fill="#1e3a5f" name="Distribution" radius={[0, 0, 0, 0]} />
-                  <Bar dataKey="services" stackId="a" fill="#10b981" name="Services" radius={[4, 4, 0, 0]} />
+                  <Tooltip formatter={(v) => formatCurrency(v)} contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }} />
+                  <Bar dataKey="diagnostics" stackId="a" fill="#1e3a5f" name="Diagnostics" radius={[0, 0, 0, 0]} />
+                  <Bar dataKey="therapy" stackId="a" fill="#10b981" name="Therapy" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
               <div className="flex justify-center gap-6 mt-4 text-sm">
-                <span className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded bg-[#1e3a5f]"></span>
-                  Distribution
-                </span>
-                <span className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded bg-emerald-500"></span>
-                  Services
-                </span>
+                <span className="flex items-center gap-2"><span className="w-3 h-3 rounded bg-[#1e3a5f]"></span>Diagnostics</span>
+                <span className="flex items-center gap-2"><span className="w-3 h-3 rounded bg-emerald-500"></span>Therapy</span>
               </div>
             </div>
-
             <ExplainerBox title="Understanding Your Profit Margins" icon="📊">
-              <strong>EBITDA Margin of {consolidated.ebitdaPct}%</strong> means that for every $100 in revenue,
-              you keep ${consolidated.ebitdaPct} after paying for goods and operating expenses (before interest,
-              taxes, and depreciation). This month is exceptionally strong — your trailing 12-month average is {consolidated.ttmEbitdaPct}%.
+              <strong>EBITDA Margin of {consolidated.ebitdaPct}%</strong> means that for every $100 in revenue, you keep ${consolidated.ebitdaPct} after paying for goods and operating expenses (before interest, taxes, and depreciation). This month is exceptionally strong — your trailing 12-month average is {consolidated.ttmEbitdaPct}%.
             </ExplainerBox>
           </Section>
 
-          {/* ============================================================ */}
           {/* DEBT COVERAGE */}
-          {/* ============================================================ */}
-
           <Section icon="🏦" title="Debt Coverage" subtitle="Can you pay your obligations?">
-
             <div className="bg-white rounded-2xl shadow-lg p-6">
               <div className="flex flex-col md:flex-row items-center gap-8">
                 <div className="flex-shrink-0">
-                  <GaugeChart
-                    value={consolidated.dscr}
-                    max={3}
-                    label="DSCR"
-                    status={consolidated.dscr >= 1.25 ? 'GREEN' : consolidated.dscr >= 1.0 ? 'YELLOW' : 'RED'}
-                    size={160}
-                  />
+                  <GaugeChart value={consolidated.dscr} max={3} label="DSCR" status={consolidated.dscr >= 1.25 ? 'GREEN' : consolidated.dscr >= 1.0 ? 'YELLOW' : 'RED'} size={160} />
                 </div>
                 <div className="flex-1">
                   <h3 className="font-bold text-xl text-stone-800 mb-2">Debt Service Coverage: {consolidated.dscr.toFixed(2)}x</h3>
-                  <p className="text-stone-600 mb-4">
-                    Your business generates <strong>{consolidated.dscr.toFixed(1)} times</strong> the cash needed to pay all debt obligations.
-                    This is a comfortable margin.
-                  </p>
-
+                  <p className="text-stone-600 mb-4">Your business generates <strong>{consolidated.dscr.toFixed(1)} times</strong> the cash needed to pay all debt obligations. This is a comfortable margin.</p>
                   <div className="grid grid-cols-3 gap-4 text-center">
                     <div className="bg-red-50 rounded-lg p-3">
                       <p className="text-xs text-stone-500">Danger Zone</p>
@@ -562,40 +441,23 @@ export default function App() {
                 </div>
               </div>
             </div>
-
             <ExplainerBox title="What is DSCR?" icon="🎓">
-              <strong>Debt Service Coverage Ratio (DSCR)</strong> answers a simple question: "Can I pay my loans?"
-              It compares your operating income to your debt payments. A DSCR of {consolidated.dscr.toFixed(2)}x means
-              you make ${(consolidated.dscr * 100).toFixed(0)} for every $100 of debt payments owed.
-              Banks typically want to see at least 1.25x before lending.
+              <strong>Debt Service Coverage Ratio (DSCR)</strong> answers a simple question: "Can I pay my loans?" It compares your operating income to your debt payments. A DSCR of {consolidated.dscr.toFixed(2)}x means you make ${(consolidated.dscr * 100).toFixed(0)} for every $100 of debt payments owed. Banks typically want to see at least 1.25x before lending.
             </ExplainerBox>
           </Section>
 
-          {/* ============================================================ */}
           {/* RULE OF 40 */}
-          {/* ============================================================ */}
-
           <Section icon="⚖️" title="Growth vs. Profit Balance" subtitle="The Rule of 40">
-
             <div className="bg-white rounded-2xl shadow-lg p-6">
               <div className="text-center mb-6">
                 <p className="text-stone-500 mb-2">Your Rule of 40 Score</p>
-                <div className={`inline-block text-6xl font-bold ${
-                  summaryMetrics.ruleOf40Score >= 40 ? 'text-emerald-600' :
-                  summaryMetrics.ruleOf40Score >= 25 ? 'text-amber-500' : 'text-red-600'
-                }`}>
+                <div className={`inline-block text-6xl font-bold ${summaryMetrics.ruleOf40Score >= 40 ? 'text-emerald-600' : summaryMetrics.ruleOf40Score >= 25 ? 'text-amber-500' : 'text-red-600'}`}>
                   {summaryMetrics.ruleOf40Score}
                 </div>
-                <p className={`text-lg font-medium mt-2 ${
-                  summaryMetrics.ruleOf40Score >= 40 ? 'text-emerald-600' :
-                  summaryMetrics.ruleOf40Score >= 25 ? 'text-amber-500' : 'text-red-600'
-                }`}>
-                  {summaryMetrics.ruleOf40Score >= 40 ? '🎉 Target Achieved!' :
-                   summaryMetrics.ruleOf40Score >= 25 ? 'Getting There' : 'Needs Work'}
+                <p className={`text-lg font-medium mt-2 ${summaryMetrics.ruleOf40Score >= 40 ? 'text-emerald-600' : summaryMetrics.ruleOf40Score >= 25 ? 'text-amber-500' : 'text-red-600'}`}>
+                  {summaryMetrics.ruleOf40Score >= 40 ? '🎉 Target Achieved!' : summaryMetrics.ruleOf40Score >= 25 ? 'Getting There' : 'Needs Work'}
                 </p>
               </div>
-
-              {/* Visual breakdown */}
               <div className="flex items-center justify-center gap-4 mb-6">
                 <div className="text-center bg-blue-50 rounded-xl p-4 flex-1 max-w-[140px]">
                   <p className="text-xs text-stone-500 uppercase">Growth Rate</p>
@@ -612,15 +474,8 @@ export default function App() {
                   <p className="text-3xl font-bold text-stone-800">{summaryMetrics.ruleOf40Score}</p>
                 </div>
               </div>
-
               <div className="h-4 bg-stone-200 rounded-full overflow-hidden">
-                <div
-                  className={`h-full rounded-full transition-all ${
-                    summaryMetrics.ruleOf40Score >= 40 ? 'bg-emerald-500' :
-                    summaryMetrics.ruleOf40Score >= 25 ? 'bg-amber-400' : 'bg-red-400'
-                  }`}
-                  style={{ width: `${Math.min(summaryMetrics.ruleOf40Score / 60 * 100, 100)}%` }}
-                ></div>
+                <div className={`h-full rounded-full transition-all ${summaryMetrics.ruleOf40Score >= 40 ? 'bg-emerald-500' : summaryMetrics.ruleOf40Score >= 25 ? 'bg-amber-400' : 'bg-red-400'}`} style={{ width: `${Math.min(summaryMetrics.ruleOf40Score / 60 * 100, 100)}%` }}></div>
               </div>
               <div className="flex justify-between text-xs text-stone-500 mt-1">
                 <span>0</span>
@@ -628,34 +483,22 @@ export default function App() {
                 <span>60+</span>
               </div>
             </div>
-
             <ExplainerBox title="What is the Rule of 40?" icon="🧮">
-              The Rule of 40 is a simple test used by investors: <strong>Growth Rate + Profit Margin should equal at least 40</strong>.
-              It shows if you're balancing growth and profitability well. A fast-growing company can have lower margins,
-              while a slow-growing company needs higher margins. You're at {summaryMetrics.ruleOf40Score} —
-              {summaryMetrics.ruleOf40Score >= 40 ? " you've hit the target!" : " keep pushing toward 40."}
+              The Rule of 40 is a simple test used by investors: <strong>Growth Rate + Profit Margin should equal at least 40</strong>. It shows if you're balancing growth and profitability well. A fast-growing company can have lower margins, while a slow-growing company needs higher margins. You're at {summaryMetrics.ruleOf40Score} — {summaryMetrics.ruleOf40Score >= 40 ? " you've hit the target!" : " keep pushing toward 40."}
             </ExplainerBox>
           </Section>
 
-          {/* ============================================================ */}
           {/* ENTITY BREAKDOWN */}
-          {/* ============================================================ */}
-
           <Section icon="🏢" title="Business Unit Performance" subtitle="How each part of the business is doing">
-
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {entityData.map((entity) => (
                 <div key={entity.name} className={`bg-white rounded-2xl shadow-lg overflow-hidden`}>
-                  <div className={`px-5 py-4 ${
-                    entity.status === 'GREEN' ? 'bg-emerald-600' :
-                    entity.status === 'YELLOW' ? 'bg-amber-500' : 'bg-red-600'
-                  } text-white`}>
+                  <div className={`px-5 py-4 ${entity.status === 'GREEN' ? 'bg-emerald-600' : entity.status === 'YELLOW' ? 'bg-amber-500' : 'bg-red-600'} text-white`}>
                     <div className="flex items-center justify-between">
                       <h3 className="text-xl font-bold">{entity.name}</h3>
                       <span className="text-white/80 text-sm">{entity.statusNote}</span>
                     </div>
                   </div>
-
                   <div className="p-5">
                     <div className="grid grid-cols-2 gap-4 mb-4">
                       <div className="text-center p-3 bg-stone-50 rounded-lg">
@@ -675,7 +518,6 @@ export default function App() {
                         <p className="text-xl font-bold text-stone-800">{entity.dscr.toFixed(2)}x</p>
                       </div>
                     </div>
-
                     <div className="border-t border-stone-200 pt-4 space-y-2 text-sm">
                       <div className="flex justify-between">
                         <span className="text-stone-500">MTD Revenue</span>
@@ -694,41 +536,22 @@ export default function App() {
                 </div>
               ))}
             </div>
-
-            <ExplainerBox title="Distribution vs Services" icon="🔍">
-              <strong>Distribution</strong> sells parts and equipment — it has inventory and longer payment cycles.
-              <strong> Services</strong> provides labor and installation — it gets paid faster and has higher margins.
-              Both units are profitable. Distribution's revenue dip this month is likely timing, not a trend.
-            </ExplainerBox>
           </Section>
 
-          {/* ============================================================ */}
           {/* ACTION ITEMS */}
-          {/* ============================================================ */}
-
           <Section icon="✅" title="This Week's Focus" subtitle="Key items that need your attention">
-
             <div className="space-y-4">
               {actionItems.map((item, idx) => (
-                <div key={idx} className={`bg-white rounded-xl shadow-lg p-5 border-l-4 ${
-                  item.urgency === 'HIGH' ? 'border-red-500' :
-                  item.urgency === 'MEDIUM' ? 'border-amber-500' : 'border-stone-300'
-                }`}>
+                <div key={idx} className={`bg-white rounded-xl shadow-lg p-5 border-l-4 ${item.urgency === 'HIGH' ? 'border-red-500' : item.urgency === 'MEDIUM' ? 'border-amber-500' : 'border-stone-300'}`}>
                   <div className="flex items-start gap-4">
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold ${
-                      item.urgency === 'HIGH' ? 'bg-red-500' :
-                      item.urgency === 'MEDIUM' ? 'bg-amber-500' : 'bg-stone-400'
-                    }`}>
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold ${item.urgency === 'HIGH' ? 'bg-red-500' : item.urgency === 'MEDIUM' ? 'bg-amber-500' : 'bg-stone-400'}`}>
                       {item.priority}
                     </div>
                     <div className="flex-1">
                       <h4 className="font-semibold text-stone-800">{item.item}</h4>
                       <p className="text-sm text-stone-500 mt-1">{item.context}</p>
                     </div>
-                    <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                      item.urgency === 'HIGH' ? 'bg-red-100 text-red-700' :
-                      item.urgency === 'MEDIUM' ? 'bg-amber-100 text-amber-700' : 'bg-stone-100 text-stone-600'
-                    }`}>
+                    <span className={`px-3 py-1 rounded-full text-xs font-medium ${item.urgency === 'HIGH' ? 'bg-red-100 text-red-700' : item.urgency === 'MEDIUM' ? 'bg-amber-100 text-amber-700' : 'bg-stone-100 text-stone-600'}`}>
                       {item.urgency}
                     </span>
                   </div>
@@ -737,26 +560,22 @@ export default function App() {
             </div>
           </Section>
 
-          {/* ============================================================ */}
           {/* FOOTER */}
-          {/* ============================================================ */}
-
           <footer className="bg-white rounded-2xl shadow-lg p-6 mt-10">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
               <div>
-                <p className="font-bold text-stone-800">The Benefique Financial Times</p>
+                <p className="font-bold text-stone-800">The Benefique Financial Times™</p>
                 <p className="text-sm text-stone-500">Published by Benefique Fractional CFO Services</p>
-                <p className="text-xs text-stone-400 mt-1">© 2026 Benefique Capital LLC</p>
+                <p className="text-xs text-stone-400 mt-1">© 2026 Benefique Capital LLC. All Rights Reserved.</p>
               </div>
               <div className="text-right">
-                <p className="text-sm text-stone-500">Data synced: {CONFIG.lastSync}</p>
-                <p className="text-sm text-stone-500">Next edition: Saturday, February 1, 2026</p>
+                <p className="text-sm text-stone-500">This is a demonstration with sample data</p>
+                <p className="text-sm text-amber-600 font-semibold">Not a real client report</p>
               </div>
             </div>
-
             <div className="mt-4 pt-4 border-t border-stone-200 text-center">
               <p className="text-xs text-stone-400">
-                Questions? Contact your Fractional CFO team at <strong>gerrit@benefique.com</strong>
+                Interested in getting this for your business? Contact us at <strong>hello@benefique.com</strong>
               </p>
             </div>
           </footer>
